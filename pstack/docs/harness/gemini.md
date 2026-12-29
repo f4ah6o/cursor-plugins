@@ -23,7 +23,7 @@ Fetch only the playbook, principle, and skill files needed for the current task 
 | Direct edits in local working tree | Commit atomically to a `gemini/*` branch via `github_commit_files` (`action: "patch"` with `expected_sha` for existing files; `"upsert"` for new files). |
 | Local `git push` to feature branch | Handled by `github_commit_files` on the target `gemini/*` branch. Never push directly to `main` or `master`. |
 | PR review on bot-authored PRs | GitHub blocks the same App (`geminigithubmcp[bot]`) from `APPROVE`-ing its own PR; submit `event: "COMMENT"` with explicit `APPROVE_EQUIVALENT` / `REQUEST_CHANGES` and `P0/P1/P2` counts in the body. |
-| Stacked PRs & diverged branches | Merge bottom-up, retarget child PR bases to `main`, and pass `delete_branch: true`. On branch divergence/conflict, cut a clean `gemini/<topic>-v2` branch from latest `main`, open the replacement PR, then close the superseded PR and delete the old branch. |
+| Stacked PRs & diverged branches | Merge bottom-up; retarget child PR bases to `main` before (or confirm they stay open after) deleting the parent branch with `delete_branch: true`. On branch divergence/conflict, cut a clean `gemini/<topic>-v2` branch from latest `main`, open the replacement PR, then close the superseded PR and delete the old branch. |
 | `environment: "cloud"` / `isolation: "worktree"` | Use a separate `gemini/*` branch per independent change when serializing writes through the parent session. |
 | `control-ui` / `control-cli` / local `verify-<app>` | Use GitHub Actions workflow runs, job logs, and build artifacts (plus sandbox reproduction when applicable) as runtime verification evidence. |
 
